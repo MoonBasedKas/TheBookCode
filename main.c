@@ -33,7 +33,9 @@ int main(int argc, char *argv[]){
     }
     struct info *inf = init_stuff(argc, argv);
     if (inf == 0) return -1;
+    
     char *characters = read_file(inf->file, strlen(inf->string));
+    characters = clean_input_string(characters);
     printf("%s\n", characters);
     
     return 0;
@@ -93,19 +95,10 @@ char *read_file(char *f, int text_size){
     }
     
     while((c = fgetc(fp)) != 255){
-        if(c <= '0' && c >= '9'){
-            string[i] = c;
-            i++;
-        } else if (c <= 'a' && c >= 'z'){
-            string[i] = c;
-            i++;
-        } else if (c <='A' && c >='Z'){
-            string[i] = c + 32; // lower case the item.
-            i++;
-        }
-        
-        
+        string[i] = c;
+        i++;
     }
+    
     string[i] = '\0';
     
     return string;
@@ -121,13 +114,13 @@ char *clean_input_string(char *s){
     char c = 0;
     for(int i = 0; i < l; i++){
         c = s[i];
-        if(c <= '0' && c >= '9'){
+        if(c >= '0' && c <= '9'){
             string[j] = c;
             j++;
-        } else if (c <= 'a' && c >= 'z'){
+        } else if (c >= 'a' && c <= 'z'){
             string[j] = c;
             j++;
-        } else if (c <='A' && c >='Z'){
+        } else if (c >='A' && c <='Z'){
             string[j] = c + 32; // lower case the item.
             j++;
         }
