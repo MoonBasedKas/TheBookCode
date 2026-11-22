@@ -9,7 +9,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-#DEFINE MAX_TEXT_LENGTH 4294967296 // This should be big enough for most texts. May change if it causes havoc
+#define MAX_TEXT_LENGTH 4294967296 // This should be big enough for most texts. May change if it causes havoc
+#define MAX_FILE_LENGTH 128
+#define MAX_STRING_LEN 128
+#define print printf // I've written too much python.
 
 struct info{
     char *string;
@@ -31,7 +34,7 @@ int main(int argc, char *argv[]){
     struct info *inf = init_stuff(argc, argv);
     if (inf == 0) return -1;
     char *characters = read_file(inf->file, strlen(inf->string));
-    
+    printf("%s\n", characters);
     
     return 0;
 }
@@ -41,17 +44,17 @@ int main(int argc, char *argv[]){
  */
 struct info *init_stuff(int argc, char *argv[]){
     struct info *items = malloc(sizeof(struct info));
-    items->file = 0;
-    items->string = 0;
+    items->file = malloc(MAX_FILE_LENGTH);
+    items->string = malloc(MAX_STRING_LEN);
     int i = 0;
     while(i < argc){
-        if(strcmp(argv[i], "-f")){
+        if(strcmp(argv[i], "-f") == 0){
             i++;
             items->file = argv[i];
-        } else if (strcmp(argv[i], "-s")) {
+        } else if (strcmp(argv[i], "-s") == 0) {
             i++;
             items->string = argv[i];
-        } else if(strcmp(argv[i], "-h")){
+        } else if(strcmp(argv[i], "-h") == 0){
             print_help();
             return 0;
         }
@@ -59,9 +62,11 @@ struct info *init_stuff(int argc, char *argv[]){
     }
     if (items->string == 0){
         printf("Error | No string given to search for.");
+        exit(-1);
         return 0;
     } else if (items->file == 0){
-        printf("Error | No File given.");
+        print("Error | No File given.");
+        exit(-1);
         return 0;
     }
     return items;
@@ -72,7 +77,7 @@ struct info *init_stuff(int argc, char *argv[]){
  * Prints out what the arguments for the program.
  */
 void print_help(){
-    printf("-f [file] -s [string]");
+    printf("-f [file] -s [string]\n");
 }
 
 /**
@@ -83,11 +88,11 @@ char *read_file(char *f, int text_size){
     FILE *fp = fopen(f, "r");
     char *string = calloc(0, MAX_TEXT_LENGTH); 
     char c;
-    if (fp == -1){ 
+    if (fp == 0){ 
         return 0;
     }
     
-    while((c = fgetc(fp)) != EOF){
+    while((c = fgetc(fp)) != 255){
         if(c <= '0' && c >= '9'){
             string[i] = c;
             i++;
@@ -98,6 +103,7 @@ char *read_file(char *f, int text_size){
             string[i] = c + 32; // lower case the item.
             i++;
         }
+        
         
     }
     string[i] = '\0';
