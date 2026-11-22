@@ -128,3 +128,36 @@ char *clean_input_string(char *s){
     }
     return string;
 }
+
+/**
+ * Finds the sequence of indeces for the passage.
+ * I think this implementation kinda sucks since its O(n^n) time or worse.
+ */
+int *find_sequence_indeces(char *text, char *s){
+    int l = strlen(text);
+    int slen = strlen(s);
+    int dist = 2; // Minimum distance between characters.
+    int *indeces_f = malloc(sizeof(int) * slen + 1);
+    int *indeces_b = malloc(sizeof(int) * slen + 1);
+    int b = 0;
+    int f = 0;
+    int
+    while(dist < l){
+        for(int i = 0; i < l; i += dist){
+            if (text[i] == s[f]){
+                indeces_f[f] = i;
+                f++;
+                if (indeces_f >= l){
+                    return indeces_f;
+                }
+            } else {
+                indeces_f = 0;
+            }
+            
+            // Need to keep track of current character we are looking for.
+            // Search forward and backward.
+            // Save to a list.
+        }
+        dist++;    
+    }
+}
