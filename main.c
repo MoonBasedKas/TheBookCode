@@ -137,27 +137,24 @@ int *find_sequence_indeces(char *text, char *s){
     int l = strlen(text);
     int slen = strlen(s);
     int dist = 2; // Minimum distance between characters.
-    int *indeces_f = malloc(sizeof(int) * slen + 1);
-    int *indeces_b = malloc(sizeof(int) * slen + 1);
-    int b = 0;
-    int f = 0;
+    int *indeces = malloc(sizeof(int) * slen + 1);
+    int x = 0; // index of string to look for.
     int
-    while(dist < l){
-        for(int i = 0; i < l; i += dist){
-            if (text[i] == s[f]){
-                indeces_f[f] = i;
-                f++;
-                if (indeces_f >= l){
-                    return indeces_f;
-                }
-            } else {
-                indeces_f = 0;
-            }
+    while(dist < l){ // Iterate through each distance.
+        for(int i = 0; i < l; i += dist){ // Check for portion of the newly made distance.
             
-            // Need to keep track of current character we are looking for.
-            // Search forward and backward.
-            // Save to a list.
+            if (x == slen) return indeces;
+            
+            if(text[i] == s[x]){
+                x++;
+                indeces[x] = i;
+            } else {
+                x = 0;
+            }
+
         }
         dist++;    
     }
+    indeces == NULL;
+    return indeces;
 }
