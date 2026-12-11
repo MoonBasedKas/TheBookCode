@@ -90,6 +90,7 @@ struct info *init_stuff(int argc, char *argv[]){
  */
 void print_help(){
     printf("-f [file] -s [string]\n");
+    printf("-r search for reverse too.");
 }
 
 /**
@@ -151,18 +152,21 @@ int *find_sequence_indeces(char *text, char *s){
     int x = 0; // index of string to look for.
     
     while(dist < l){ // Iterate through each distance.
-        for(int i = 0; i < l; i += dist){ // Check for portion of the newly made distance.
-            
-            if (x == slen) return indeces;
-            
-            if(text[i] == s[x]){
-                indeces[x] = i;
-                x++;
-            } else {
-                x = 0;
+        // printf("%d\n", dist);
+        for(int j = 0; j < dist; j++){ // Search each between one. Could cause this to be absurdly huge.
+            for(int i = 0; i < l; i += dist){ // Check for portion of the newly made distance.
+                
+                if (x == slen) return indeces;
+                
+                if(text[i + j] == s[x]){
+                    indeces[x] = i + j;
+                    x++;
+                } else {
+                    x = 0;
+                }
+    
             }
-
-        }
+        }   
         dist++;    
     }
     indeces = NULL;
