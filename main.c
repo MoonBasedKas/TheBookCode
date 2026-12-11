@@ -23,20 +23,30 @@ struct info *init_stuff(int argc, char *argv[]);
 void print_help();
 char *read_file(char *f, int text_size);
 char *clean_input_string(char *s);
-
+int *find_sequence_indeces(char *text, char *s);
 
 int main(int argc, char *argv[]){
     char *s = NULL;
     if(argc <= 1){
-        printf("Error | No arguments given use -h");
+        printf("Error | No arguments given use -h\n");
         return -1;
     }
     struct info *inf = init_stuff(argc, argv);
     if (inf == 0) return -1;
     
+    s = inf->string;
+    
     char *characters = read_file(inf->file, strlen(inf->string));
-    characters = clean_input_string(characters);
-    printf("%s\n", characters);
+    int *seq = find_sequence_indeces(characters, s);
+    if(seq == 0){
+        printf("No match found.");
+        return 0;
+    }
+    printf("Match found at:\n");
+    for(int i = 0; i < strlen(s); i++){
+        printf("%d\n", seq[i]);
+    }
+    printf("hit\n");
     
     return 0;
 }
@@ -139,15 +149,15 @@ int *find_sequence_indeces(char *text, char *s){
     int dist = 2; // Minimum distance between characters.
     int *indeces = malloc(sizeof(int) * slen + 1);
     int x = 0; // index of string to look for.
-    int
+    
     while(dist < l){ // Iterate through each distance.
         for(int i = 0; i < l; i += dist){ // Check for portion of the newly made distance.
             
             if (x == slen) return indeces;
             
             if(text[i] == s[x]){
-                x++;
                 indeces[x] = i;
+                x++;
             } else {
                 x = 0;
             }
@@ -155,6 +165,6 @@ int *find_sequence_indeces(char *text, char *s){
         }
         dist++;    
     }
-    indeces == NULL;
+    indeces = NULL;
     return indeces;
 }
